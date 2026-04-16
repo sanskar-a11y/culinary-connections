@@ -1,58 +1,85 @@
-import AuthForm from "@/components/AuthForm";
+import CanvasHero from "@/components/CanvasHero"
+import Navbar from "@/components/Navbar"
+import { MessageSquare, Image as ImageIcon, Sparkles } from "lucide-react"
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <main className="min-h-screen relative flex items-center justify-center p-6 bg-slate-900 overflow-hidden font-sans">
-      {/* Dynamic Background Effects */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] bg-emerald-500/20 blur-[130px] rounded-full mix-blend-screen animate-pulse" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-orange-500/20 blur-[130px] rounded-full mix-blend-screen animate-pulse" style={{ animationDelay: '2s' }} />
-        <div className="absolute top-[30%] right-[20%] w-[40%] h-[40%] bg-amber-500/10 blur-[120px] rounded-full mix-blend-screen animate-pulse" style={{ animationDelay: '4s' }} />
-      </div>
-
-      {/* Decorative Grid */}
-      <div className="absolute inset-0 z-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-5 mix-blend-overlay"></div>
+    <main className="bg-secondary min-h-screen font-sans">
+      <Navbar />
       
-      <div className="z-10 w-full max-w-7xl grid lg:grid-cols-2 gap-16 lg:gap-8 items-center mt-12 lg:mt-0">
-        {/* Left column content */}
-        <div className="text-white space-y-8 px-4 lg:pr-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm">
-            <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
-            <span className="text-sm font-medium text-slate-200">Now with Real-time Chat</span>
+      {/* Scroll-driven Canvas Hero */}
+      <CanvasHero />
+      
+      {/* Fast, minimal content sections */}
+      <section className="py-24 px-6 max-w-7xl mx-auto bg-secondary text-slate-900">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl font-black mb-4">Everything you need to share your passion.</h2>
+          <p className="text-lg text-slate-600">Built for foodies. Engineered for speed.</p>
+        </div>
+        
+        {/* Features Grid */}
+        <div className="grid md:grid-cols-3 gap-8">
+          <div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 transition-transform hover:-translate-y-1">
+             <div className="w-14 h-14 bg-orange-100 text-primary rounded-2xl flex items-center justify-center mb-6">
+                <ImageIcon size={28} />
+             </div>
+             <h3 className="text-xl font-bold mb-3">Share Recipes</h3>
+             <p className="text-slate-600">Post stunning photos of your dishes with step-by-step instructions.</p>
           </div>
-
-          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.1]">
-            Culinary<br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-400 to-emerald-400">
-              Connections
-            </span>
-          </h1>
-          <p className="text-lg md:text-xl text-slate-300 max-w-lg leading-relaxed font-medium">
-            Join the premium social platform dedicated to cooks. Share high-quality recipes, chat privately with food enthusiasts, and explore a world of flavors.
-          </p>
+          <div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 transition-transform hover:-translate-y-1">
+             <div className="w-14 h-14 bg-green-100 text-accent rounded-2xl flex items-center justify-center mb-6">
+                <MessageSquare size={28} />
+             </div>
+             <h3 className="text-xl font-bold mb-3">Chat with Cooks</h3>
+             <p className="text-slate-600">Send direct messages, share private recipes, and start a dialogue.</p>
+          </div>
+          <div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 transition-transform hover:-translate-y-1">
+             <div className="w-14 h-14 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center mb-6">
+                <Sparkles size={28} />
+             </div>
+             <h3 className="text-xl font-bold mb-3">Build Identity</h3>
+             <p className="text-slate-600">Create a gorgeous profile showcasing your best culinary creations.</p>
+          </div>
+        </div>
+      </section>
+      
+      {/* Mock Previews */}
+      <section className="py-24 bg-white px-6">
+        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+          <div>
+            <h2 className="text-3xl font-bold mb-6 text-slate-900">Experience the Feed</h2>
+            <p className="text-slate-600 text-lg mb-8">A distraction-free timeline designed exclusively for high-quality food content.</p>
+            <div className="space-y-4">
+              <div className="h-2 w-24 bg-orange-200 rounded-full"></div>
+              <div className="h-2 w-32 bg-slate-200 rounded-full"></div>
+            </div>
+          </div>
           
-          <div className="flex flex-wrap gap-4 pt-4">
-             {/* Stats / Trust markers */}
-             <div className="bg-white/5 backdrop-blur-md rounded-2xl p-5 border border-white/10 hover:bg-white/10 transition-colors">
-               <div className="text-3xl font-black text-orange-400 mb-1">10k+</div>
-               <div className="text-sm font-medium text-slate-400 uppercase tracking-widest">Recipes</div>
-             </div>
-             <div className="bg-white/5 backdrop-blur-md rounded-2xl p-5 border border-white/10 hover:bg-white/10 transition-colors">
-               <div className="text-3xl font-black text-emerald-400 mb-1">50k+</div>
-               <div className="text-sm font-medium text-slate-400 uppercase tracking-widest">Foodies</div>
-             </div>
-             <div className="bg-white/5 backdrop-blur-md rounded-2xl p-5 border border-white/10 hover:bg-white/10 transition-colors">
-               <div className="text-3xl font-black text-amber-400 mb-1">Live</div>
-               <div className="text-sm font-medium text-slate-400 uppercase tracking-widest">Messages</div>
-             </div>
+          <div className="relative">
+            {/* Mock Feed Card */}
+            <div className="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-100">
+               <div className="w-full h-64 bg-slate-100 flex items-center justify-center text-slate-300 border-b border-slate-100">
+                 [Recipe Image Preview]
+               </div>
+               <div className="p-6">
+                 <div className="h-4 w-1/2 bg-slate-200 rounded-full mb-3"></div>
+                 <div className="h-3 w-full bg-slate-100 rounded-full mb-2"></div>
+                 <div className="h-3 w-4/5 bg-slate-100 rounded-full"></div>
+               </div>
+            </div>
           </div>
         </div>
+      </section>
 
-        {/* Right column - Auth Form */}
-        <div className="flex justify-center lg:justify-end w-full px-4">
-          <AuthForm />
-        </div>
-      </div>
+      {/* Final CTA */}
+      <section className="py-32 bg-slate-900 text-center px-6">
+         <h2 className="text-4xl md:text-5xl font-black text-white mb-6">Join the Cook Community</h2>
+         <p className="text-slate-400 mb-10 text-lg">Thousands of recipes wait for you.</p>
+         <a href="/login" className="inline-block px-10 py-5 bg-primary text-white font-bold text-lg rounded-full hover:bg-primary-hover transition-colors">
+            Get Started
+         </a>
+      </section>
+      
     </main>
-  );
+  )
 }
